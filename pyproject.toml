@@ -22,7 +22,7 @@ dependencies = [
     # pandas.read_html needs a parser backend; lxml is the one pandas prefers.
     "lxml>=5.3.0",
     "pandas>=2.2.3",
-    "platformdirs>=4",
+    "platformdirs>=4.14.10",
     "pyarrow>=20.0.0",
     "requests>=2.32.2",
 ]
@@ -124,12 +124,12 @@ filterwarnings = ["error"]
 dev = [
     # >=0.16 so the locked ruff matches the `uvx ruff` that preen check runs;
     # 0.16 formats Python inside markdown fences and older pins disagree with it.
-    "ruff>=0.16",
+    "ruff>=0.17.7",
     "pandas-stubs",
     "types-requests>=2.32.4.20250913",
     "pydoclint>=0.5.0",
     "pyright[nodejs]>=1.1.0",
-    "preen>=0.1.0",
+    "preen>=0.13.0",
     { include-group = "test" },
 ]
 test = ["pytest>=8", "pytest-cov>=6"]
