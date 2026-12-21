@@ -850,7 +850,7 @@ dev = [
     { name = "pandas-stubs" },
     { name = "preen", specifier = ">=0.13.0" },
     { name = "pydoclint", specifier = ">=0.5.0" },
-    { name = "pyright", extras = ["nodejs"], specifier = ">=1.1.0" },
+    { name = "pyright", extras = ["nodejs"], specifier = ">=1.1.414" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=6" },
     { name = "ruff", specifier = ">=0.17.7" },
