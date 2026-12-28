@@ -10,6 +10,12 @@ Releases before 0.7.0 predate this file; see the
 
 ## [Unreleased]
 
+### Fixed
+
+- The China example assigns age 35 to deaths at ages 30–39. The French example
+  uses the last cumulative report. Both check the matched life table and
+  count only years before age 90 in the fixed-age comparison.
+
 ## [0.8.1] - 2026-09-07
 
 ### Changed
