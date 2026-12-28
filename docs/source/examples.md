@@ -25,34 +25,10 @@ examples/corona_virus_fr_daily
 The basic example demonstrates simple usage with sample data across different countries and demographics.
 
 ### COVID-19 Analysis Examples
-The coronavirus examples show real-world applications analyzing the impact of COVID-19 on life expectancy across different countries and time periods:
+The notebooks use the age distribution of reported deaths to estimate average remaining life expectancy.
 
-- **corona_virus.ipynb**: General COVID-19 impact analysis
-- **corona_virus_fr.ipynb**: Focused analysis on France
-- **corona_virus_fr_daily.ipynb**: Daily analysis for France
+- [China](examples/corona_virus.ipynb) compares the 1981 Chinese male life table with the 2022 US table.
+- [France](examples/corona_virus_fr.ipynb) counts each reported death once, using the last cumulative report.
+- [France by reporting date](examples/corona_virus_fr_daily.ipynb) follows the cumulative average through May 17, 2020.
 
-These examples use real COVID-19 mortality data to demonstrate practical applications of the lost years calculations.
-
-```{warning}
-The three COVID-19 notebooks were written against an earlier lookup contract
-and their committed outputs predate the correctness fixes described in the
-[data dictionary](data-dictionary.md). Their `lost_years_who` cells pass an
-`age` mapping, which now raises: the packaged WHO indicator is life expectancy
-at birth and never had an age dimension, so those cells were reporting
-at-birth figures as if they were remaining years at a given age. Their
-`lost_years_hld` cells relied on the old, unflagged snap to the nearest
-`Year1`, which for China reaches back to the 1981 life table. Re-running these
-analyses means redoing them, not re-executing them; the numbers they report
-should be treated as provisional until that happens. `examples/example` is
-current.
-```
-
-## Data Sources
-
-The examples use data from:
-- CDC COVID-19 mortality data
-- WHO life expectancy statistics
-- SSA actuarial tables
-- HLD international life tables
-
-All data files are included in the `data/` subdirectory for reproducibility.
+The death counts are in `examples/data/`. Run `lost_years update --source hld` before executing the notebooks. See the [data dictionary](data-dictionary.md) for the year matching rules. The packaged WHO series measures life expectancy at birth and cannot supply remaining years by age.

@@ -13,3 +13,10 @@ repos:
       - id: check-toml
       - id: check-added-large-files
       - id: check-merge-conflict
+  - repo: https://github.com/lycheeverse/lychee
+    rev: 81cb43e138041299105cdeb84c70e66a137fa1bf
+    hooks:
+      - id: lychee
+        args:
+          [LYCHEE_VERSION=0.24.2, --offline, --include-fragments, --no-progress]
+        types_or: [markdown, rst, html]
