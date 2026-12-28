@@ -31,4 +31,4 @@ The notebooks use the age distribution of reported deaths to estimate average re
 - [France](examples/corona_virus_fr.ipynb) counts each reported death once, using the last cumulative report.
 - [France by reporting date](examples/corona_virus_fr_daily.ipynb) follows the cumulative average through May 17, 2020.
 
-The death counts are in `examples/data/`. Run `lost_years update --source hld` before executing the notebooks. See the [data dictionary](data-dictionary.md) for the year matching rules. The packaged WHO series measures life expectancy at birth and cannot supply remaining years by age.
+The death counts are in `examples/data/`. Run `lost_years update --source hld` before executing the notebooks. See the [data dictionary](data-dictionary.md) for the year matching rules. The WHO series available through the updater measures life expectancy at birth and cannot supply remaining years by age.

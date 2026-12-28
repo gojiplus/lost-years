@@ -47,15 +47,13 @@ The package exposes three functions: `lost_years_ssa`, `lost_years_hld`, and `lo
 |---|---|---|---|
 | country | ignored (US only) | exact ISO-3, case-insensitive | exact ISO-3, case-insensitive |
 | year | nearest, distance reported | period must contain the year | nearest, distance reported |
-| age | nearest, within 1 year | the interval containing the age | not applicable |
+| age | nearest, within 1 year | remaining years at the start of the interval containing the age | not applicable |
 | missing input | returns nothing, with a reason | returns nothing, with a reason | returns nothing, with a reason |
 | rows out | one per input row | one per input row (more with `subpopulations=True`) | one per input row |
 
 ## Application
 
-The figures below were recomputed in August 2026 against the corrected lookups. The linked notebooks show the original analyses and are not re-executed against this release: the China notebook needs the `year_tolerance=50` described below before `lost_years_hld` returns anything, and the French daily series cannot be reproduced at all. Each figure and the condition it depends on are stated here.
-
-We illustrate the use of the package by estimating the average number of years by which people's lives are shortened due to coronavirus.
+The three notebooks estimate remaining life expectancy at the ages of people who died of COVID-19. To run them, install the HLD tables with `lost_years update --source hld`. The French series uses reports through May 17, 2020.
 
 **China:** [Table 1](https://weekly.chinacdc.cn/fileCCDCW/journal/article/ccdcw/2020/8/PDF/COVID-19.pdf#page=3) gives the age distribution of 1,023 people who died of COVID-19 in China. Using male life tables, rounded age group midpoints and age 85 for people aged 80 or older, [we find](https://github.com/gojiplus/lost-years/blob/master/docs/source/examples/corona_virus.ipynb) an average remaining life expectancy of **11.3 years**. The most recent Chinese table in this HLD release is from **1981**. We pass `year_tolerance=50` to allow the 39-year gap and check the matched year. Using the 2022 US Social Security Administration table for the same deaths gives **15.3 years**. For comparison, a 25-year-old man in the US table has **51 years** of remaining life expectancy.
 
