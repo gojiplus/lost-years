@@ -17,6 +17,8 @@ repos:
     rev: 81cb43e138041299105cdeb84c70e66a137fa1bf
     hooks:
       - id: lychee
+        # Archived SSA page. Its navigation targets the original federal site.
+        exclude: ^data/ssa/source/table4c6-2021[.]html$
         args:
           [LYCHEE_VERSION=0.24.2, --offline, --include-fragments, --no-progress]
         types_or: [markdown, rst, html]
