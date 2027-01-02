@@ -17,13 +17,13 @@ maintainers = [
     { name = "Suriyan Laohaprapanon", email = "suriyant@gmail.com" },
     { name = "Gaurav Sood" },
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     # pandas.read_html needs a parser backend; lxml is the one pandas prefers.
-    "lxml>=5.3.0",
-    "pandas>=2.2.3",
+    "lxml>=6.0.1",
+    "pandas>=2.3.3",
     "platformdirs>=4.15.0",
-    "pyarrow>=20.0.0",
+    "pyarrow>=22.0.0",
     "requests>=2.32.2",
 ]
 keywords = [
@@ -38,8 +38,8 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
@@ -78,7 +78,7 @@ wheel-exclude = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]
@@ -159,7 +159,7 @@ skip-checking-raises = false
 [tool.pyright]
 include = ["lost_years"]
 typeCheckingMode = "standard"
-pythonVersion = "3.13"
+pythonVersion = "3.14"
 pythonPlatform = "All"
 exclude = [
     "**/node_modules",

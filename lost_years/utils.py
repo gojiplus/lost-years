@@ -2,7 +2,6 @@
 
 import argparse
 import logging
-from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -12,6 +11,8 @@ import requests
 from .datasets import TableUnavailableError
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     import numpy as np
     import numpy.typing as npt
 
@@ -68,7 +69,7 @@ def fixup_columns(cols: list[Any]) -> list[str]:
 
 
 def closest(
-    lst: "list[float] | npt.NDArray[np.floating[Any]]",
+    lst: list[float] | npt.NDArray[np.floating[Any]],
     c: float,
     tolerance: float | None = None,
 ) -> float:

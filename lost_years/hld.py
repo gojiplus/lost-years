@@ -8,17 +8,19 @@ type and reference period. Choosing a row therefore needs an explicit,
 documented rule; :func:`select_life_expectancy` is that rule.
 """
 
-import argparse
 import functools
 import logging
 import sys
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 import pyarrow.parquet as pq
 
 from .datasets import resolve
 from .utils import run_lookup_cli
+
+if TYPE_CHECKING:
+    import argparse
 
 # Setup logger
 logger = logging.getLogger(__name__)
