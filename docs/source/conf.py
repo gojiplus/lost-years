@@ -3,37 +3,19 @@
 import sys
 from pathlib import Path
 
+from py_canon.sphinx import configure
+
 # The package is installed into the docs environment, but autodoc also has to
 # find it when the docs are built from a bare checkout.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-import lost_years
-
-# -- Project information -----------------------------------------------------
-project = "lost_years"
-project_copyright = "2024, Gaurav Sood, Suriyan Laohaprapanon"
-author = "Gaurav Sood, Suriyan Laohaprapanon"
-
-# The version info for the project - import from package
-version = lost_years.__version__
-release = version
-
-
-# -- General configuration ---------------------------------------------------
-# myst_nb loads myst_parser itself; listing both aborts the build with an
-# "extension already registered" error.
+configure(globals())
+author = globals()["author"]
+# myst-nb loads myst_parser itself. Loading both registers the parser twice.
 extensions = [
-    "sphinx.ext.autodoc",
-    # The shared docs workflow runs the doctest builder.
-    "sphinx.ext.doctest",
-    "sphinx.ext.napoleon",
-    "sphinx.ext.viewcode",
-    "sphinx.ext.intersphinx",
-    "sphinx_copybutton",
-    "myst_nb",
+    "myst_nb" if ext == "myst_parser" else ext for ext in globals()["extensions"]
 ]
 
-templates_path = ["_templates"]
 exclude_patterns = []
 
 # The suffix(es) of source filenames

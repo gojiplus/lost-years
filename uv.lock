@@ -1382,8 +1382,8 @@ wheels = [
 
 [[package]]
 name = "py-canon"
-version = "1.8.0"
-source = { git = "https://github.com/gojiplus/py-canon?rev=v1#883b589ad6d76802702c45fbd0c1a679fa286499" }
+version = "1.10.0"
+source = { git = "https://github.com/gojiplus/py-canon?rev=v1#6e89b2c33a453b617cbdde9c3d65b163694ab53e" }
 dependencies = [
     { name = "packaging" },
     { name = "sphinx-sitemap" },
