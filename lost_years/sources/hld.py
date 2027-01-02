@@ -13,8 +13,7 @@ import logging
 import re
 import zipfile
 from datetime import date
-from pathlib import Path
-from typing import IO, Any
+from typing import IO, TYPE_CHECKING, Any
 
 import pandas as pd
 import pyarrow as pa
@@ -28,6 +27,9 @@ from ..hld import (
     select_life_expectancy,
 )
 from .base import Source
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 logger = logging.getLogger(__name__)
 

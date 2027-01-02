@@ -18,8 +18,7 @@ parse, validation and swap.
 import io
 import logging
 import re
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 import pyarrow as pa
@@ -27,6 +26,9 @@ import pyarrow.parquet as pq
 
 from ..datasets import ValidationError
 from .base import Source
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
