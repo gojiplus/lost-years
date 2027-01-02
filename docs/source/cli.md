@@ -246,7 +246,7 @@ lost_years_ssa input.csv \
 ## Notes
 
 - SSA and WHO match to the closest available year and age and always report the
-  distance in `*_match_status`; pass `--year-tolerance`/`year_tolerance` to
+  distance in `*_match_status`. In Python, pass `year_tolerance` to
   refuse a match beyond a limit instead
 - HLD matches on the period a life table actually covers, and returns nothing
   for a country-year no table covers unless `--year-tolerance` is given
