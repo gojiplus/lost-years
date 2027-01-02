@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "lost_years"
-version = "0.8.1"
+version = "0.9.0"
 description = "Compute expected years of life lost by joining your data to SSA, HLD and WHO life tables"
 readme = "README.md"
 license = "MIT"

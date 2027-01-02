@@ -10,6 +10,11 @@ Releases before 0.7.0 predate this file; see the
 
 ## [Unreleased]
 
+## [0.9.0] - 2027-01-02
+
+- Require Python 3.14 or later.
+- Share the data update code across the three source commands.
+
 ## [0.8.1] - 2026-09-07
 
 ### Changed
